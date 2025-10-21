@@ -2,21 +2,15 @@ package pl.touk.excel.export
 
 import org.apache.poi.xssf.usermodel.XSSFCell
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
-import org.junit.Before
-import org.junit.Rule
-import org.junit.rules.TemporaryFolder
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.io.TempDir
 import pl.touk.excel.export.getters.Getter
 import spock.lang.Specification
 
 abstract class XlsxTestOnTemporaryFolder extends Specification {
-    @Rule
-    TemporaryFolder temporaryFolder = new TemporaryFolder()
+    @TempDir
     File testFolder
 
-    @Before
-    void setUpTestFolder() {
-        testFolder = temporaryFolder.root
-    }
 
     protected String getFilePath() {
         return testFolder.absolutePath + "/testReport.xlsx"
