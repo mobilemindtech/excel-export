@@ -2,8 +2,7 @@ package pl.touk.excel.export
 
 import org.apache.poi.xssf.usermodel.XSSFCell
 import org.apache.poi.xssf.usermodel.XSSFWorkbook
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.io.TempDir
+import spock.lang.TempDir
 import pl.touk.excel.export.getters.Getter
 import spock.lang.Specification
 

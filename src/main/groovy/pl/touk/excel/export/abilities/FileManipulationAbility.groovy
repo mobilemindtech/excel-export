@@ -15,8 +15,11 @@ class FileManipulationAbility {
             throw new Exception("No filename given. You cannot create and save a report without giving filename or OutputStream")
         }
         deleteIfAlreadyExists()
-        new FileOutputStream(fileNameWithPath).with {
-            workbook.write(it)
+        // Groovy 5: inside a DELEGATE_FIRST closure `workbook` resolved against the
+        // FileOutputStream delegate (MissingPropertyException); capture it explicitly.
+        def wb = workbook
+        new FileOutputStream(fileNameWithPath).withCloseable { OutputStream os ->
+            wb.write(os)
         }
         closeZipPackageIfPossible()
     }
